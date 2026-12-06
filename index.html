@@ -502,6 +502,476 @@
       .project-tabs { overflow-x: auto; }
     }
   </style>
+
+  <style id="minimalist-overrides">
+    :root {
+      --bg: #ffffff;
+      --bg2: #f7f8fa;
+      --bg3: #f0f2f5;
+      --border: #e5e7eb;
+      --gold: #2563eb;
+      --gold-dim: #1d4ed8;
+      --text: #171717;
+      --text-dim: #52525b;
+      --text-muted: #858b98;
+      --accent: #2563eb;
+      --accent2: #0f766e;
+      --red: #b45309;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 400;
+      line-height: 1.65;
+      cursor: auto;
+    }
+
+    body::before,
+    .cursor-dot,
+    .cursor-ring,
+    .hero-grid-lines,
+    .hero-glow,
+    .hero-glow2,
+    .hero-terminal {
+      display: none !important;
+    }
+
+    nav {
+      padding: 1.1rem 7vw;
+      background: rgba(255,255,255,.92);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-logo {
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+    }
+
+    .nav-links { gap: 2rem; }
+    .nav-links a {
+      color: var(--text-dim);
+      font-family: inherit;
+      font-size: .82rem;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .nav-links a::after { background: var(--text); }
+    .nav-links a:hover { color: var(--text); }
+
+    #hero {
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 10vw 5rem;
+      background: var(--bg);
+    }
+
+    .hero-content { max-width: 760px; }
+    .hero-eyebrow,
+    .section-label {
+      color: var(--gold);
+      font-family: inherit;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: none;
+    }
+    .hero-eyebrow::before,
+    .section-label::before { display: none; }
+
+    .hero-name,
+    .section-title,
+    .project-title,
+    .timeline-role,
+    .stat-num {
+      color: var(--text);
+      font-family: inherit;
+      font-style: normal;
+      font-weight: 650;
+      letter-spacing: -.045em;
+    }
+
+    .hero-name { font-size: clamp(3.2rem, 7vw, 5.6rem); }
+    .hero-name span { color: var(--gold); font-style: normal; }
+    .hero-title {
+      color: var(--text-dim);
+      font-family: inherit;
+      font-size: 1.05rem;
+    }
+    .hero-desc {
+      color: var(--text-dim);
+      font-size: 1.08rem;
+      max-width: 560px;
+    }
+
+    .btn {
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: .9rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+      padding: .75rem 1.2rem;
+    }
+    .btn-primary { background: var(--text); color: #fff; }
+    .btn-primary:hover {
+      background: #333;
+      box-shadow: none;
+      transform: translateY(-1px);
+    }
+    .btn-ghost { border: 1px solid var(--border); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--text); color: var(--text); }
+
+    section { padding: 6rem 10vw; }
+    #about, #experience { background: var(--bg); }
+    #projects, #contact { background: var(--bg2); }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin-bottom: .5rem;
+    }
+    .divider { background: var(--border); }
+
+    .about-grid {
+      gap: 4rem;
+      margin-top: 3rem;
+    }
+    .about-text { color: var(--text-dim); font-size: 1rem; }
+    .about-text strong { color: var(--text); }
+    .about-stats { gap: .8rem; }
+    .stat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.1rem;
+    }
+    .stat-card:hover { border-color: #cbd5e1; transform: none; }
+    .stat-num { color: var(--text); font-size: 1.8rem; }
+    .stat-label {
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: .72rem;
+      letter-spacing: .02em;
+      text-transform: none;
+    }
+
+    .skill-group { margin-bottom: 2rem; }
+    .skill-group-title {
+      color: var(--text);
+      font-family: inherit;
+      font-size: .85rem;
+      font-weight: 650;
+      letter-spacing: 0;
+      text-transform: none;
+      border-bottom-color: var(--border);
+    }
+    .skill-tags { gap: .45rem; }
+    .skill-tag,
+    .skill-tag.highlight,
+    .skill-tag.ai-tag {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: var(--text-dim);
+      font-family: inherit;
+      font-size: .8rem;
+      padding: .35rem .65rem;
+    }
+    .skill-tag:hover { border-color: #9ca3af; color: var(--text); }
+
+    .project-tabs { margin-top: 2.5rem; }
+    .tab-btn {
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: .88rem;
+      letter-spacing: 0;
+      text-transform: none;
+      padding: .8rem 1rem;
+    }
+    .tab-btn.active { color: var(--text); border-bottom-color: var(--text); }
+    .projects-grid, .ai-grid { gap: 1rem; padding-top: 1.5rem; }
+
+    .project-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 1.7rem;
+      box-shadow: none;
+    }
+    .project-card::before { display: none; }
+    .project-card:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, .05);
+      transform: translateY(-2px);
+    }
+    .project-eyebrow,
+    .project-eyebrow.ai {
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: .75rem;
+      letter-spacing: .02em;
+      text-transform: none;
+    }
+    .badge,
+    .badge.ai,
+    .badge.hackathon {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text-dim);
+      font-size: .68rem;
+      letter-spacing: 0;
+    }
+    .project-title { font-size: 1.35rem; letter-spacing: -.025em; }
+    .project-desc { color: var(--text-dim); font-size: .94rem; }
+    .stack-tag,
+    .stack-tag.ai {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text-dim);
+      font-family: inherit;
+      font-size: .74rem;
+    }
+    .project-link {
+      color: var(--text);
+      font-family: inherit;
+      font-size: .82rem;
+      letter-spacing: 0;
+    }
+    .project-link:hover,
+    .project-link.ai-link:hover { color: var(--gold); }
+    .arch-note,
+    .arch-note.ai {
+      background: var(--bg2);
+      border-left: 2px solid var(--border);
+      border-radius: 0 5px 5px 0;
+      color: var(--text-dim);
+      font-family: inherit;
+      font-size: .82rem;
+    }
+    .arch-note span,
+    .arch-note.ai span { color: var(--text); }
+    .placement-pill {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: var(--text-dim);
+      font-family: inherit;
+      font-size: .78rem;
+      letter-spacing: 0;
+    }
+    .placement-pill::before { content: ""; }
+    .module-table { font-family: inherit; font-size: .82rem; }
+    .module-table th { color: var(--text-muted); letter-spacing: 0; }
+    .module-table td:first-child { color: var(--text); }
+
+    .timeline { margin-top: 3rem; }
+    .timeline::before { background: var(--border); }
+    .timeline-item::before {
+      background: var(--bg);
+      border-color: var(--gold);
+      box-shadow: none;
+    }
+    .timeline-date {
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: .8rem;
+      letter-spacing: 0;
+    }
+    .timeline-role { font-size: 1.4rem; letter-spacing: -.02em; }
+    .timeline-company {
+      color: var(--text-dim);
+      font-family: inherit;
+      font-size: .9rem;
+    }
+    .timeline-desc { color: var(--text-dim); }
+    .timeline-desc ul li::before { content: "– "; color: var(--text-muted); }
+
+    .contact-inner { margin-top: 2.5rem; }
+    .contact-text { color: var(--text-dim); }
+    .contact-row {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+    }
+    .contact-row:hover {
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+    }
+    .contact-icon {
+      width: 34px;
+      height: 34px;
+      background: var(--bg2);
+      border-radius: 6px;
+    }
+    .contact-icon svg { color: var(--text-dim); }
+    .contact-label {
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: .72rem;
+      letter-spacing: 0;
+    }
+    .contact-val { color: var(--text); font-size: .9rem; }
+
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 1.8rem 10vw;
+    }
+    .footer-left, .footer-right {
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: .78rem;
+    }
+    .footer-left span, .footer-right a { color: var(--text-dim); }
+
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .hero-eyebrow, .hero-name, .hero-title, .hero-desc, .hero-cta {
+      opacity: 1;
+      animation: none;
+    }
+
+    a, button { cursor: pointer; }
+
+    @media (max-width: 1024px) {
+      nav { padding: 1rem 6vw; }
+      #hero { padding: 7rem 7vw 4rem; }
+      section { padding: 5rem 7vw; }
+      .about-grid { gap: 2.5rem; }
+      footer { padding: 1.7rem 7vw; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: .9rem 5vw; }
+      .nav-links { display: none; }
+      #hero { min-height: 75vh; padding: 7rem 7vw 4rem; }
+      .hero-name { font-size: 3.2rem; }
+      section { padding: 4rem 7vw; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+      .project-tabs { overflow-x: auto; }
+      .tab-btn { white-space: nowrap; }
+      .contact-row { gap: .8rem; padding: .9rem; }
+      .contact-val { overflow-wrap: anywhere; }
+      footer { flex-direction: column; gap: .5rem; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+
+
+  <style id="dark-mode">
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .48rem .8rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--text-dim);
+      font: inherit;
+      font-size: .8rem;
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease, border-color .2s ease;
+      white-space: nowrap;
+    }
+    .theme-toggle:hover { color: var(--text); border-color: var(--text-dim); }
+    .theme-icon { font-size: 1rem; line-height: 1; }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #191b1e;
+      --bg2: #202327;
+      --bg3: #292d32;
+      --border: #383d43;
+      --gold: #c6a477;
+      --gold-dim: #ad8a5c;
+      --text: #e8e7e3;
+      --text-dim: #b1b3b4;
+      --text-muted: #85898d;
+      --accent: #91a6c7;
+      --accent2: #8eaaa2;
+      --red: #c58e78;
+    }
+
+    html[data-theme="dark"] nav {
+      background: rgba(25, 27, 30, .94);
+      border-bottom: 1px solid var(--border);
+    }
+    html[data-theme="dark"] .theme-toggle {
+      background: var(--bg2);
+      border-color: var(--border);
+      color: var(--text-dim);
+    }
+    html[data-theme="dark"] .btn-primary {
+      background: #e8e7e2;
+      color: #202226;
+    }
+    html[data-theme="dark"] .btn-primary:hover {
+      background: #d4d2cb;
+      color: #202226;
+    }
+    html[data-theme="dark"] .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+    html[data-theme="dark"] .project-card {
+      background: var(--bg2);
+      border-color: var(--border);
+    }
+    html[data-theme="dark"] .project-card:hover,
+    html[data-theme="dark"] .stat-card:hover,
+    html[data-theme="dark"] .contact-row:hover {
+      border-color: #77766f;
+      box-shadow: none;
+    }
+    html[data-theme="dark"] .stat-card,
+    html[data-theme="dark"] .skill-tag,
+    html[data-theme="dark"] .skill-tag.highlight,
+    html[data-theme="dark"] .skill-tag.ai-tag {
+      background: var(--bg2);
+      border-color: var(--border);
+    }
+    html[data-theme="dark"] .tab-btn.active {
+      color: var(--text);
+      border-bottom-color: var(--gold);
+    }
+    html[data-theme="dark"] .nav-links a:hover,
+    html[data-theme="dark"] .nav-links a[style] {
+      color: var(--gold) !important;
+    }
+    html[data-theme="dark"] .nav-links a::after {
+      background: var(--gold);
+    }
+    html[data-theme="dark"] .contact-row {
+      background: var(--bg2);
+      border-color: var(--border);
+    }
+    html[data-theme="dark"] .divider,
+    html[data-theme="dark"] .skill-group-title {
+      border-color: var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .theme-toggle { padding: .42rem .62rem; }
+      .theme-label { display: none; }
+    }
+  </style>
+
 </head>
 <body>
 
@@ -515,8 +985,14 @@
       <li><a href="#about">About</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+    <button class="theme-toggle" id="themeToggle" type="button"
+      aria-label="Switch to dark mode" title="Switch theme">
+      <span class="theme-icon" aria-hidden="true">☾</span>
+      <span class="theme-label">Dark</span>
+    </button>
   </nav>
 
   <!-- HERO -->
@@ -526,7 +1002,7 @@
     <div class="hero-glow2"></div>
 
     <div class="hero-content">
-      <div class="hero-eyebrow">Backend Engineer · Pune, India</div>
+      <div class="hero-eyebrow">Software Engineer · Pune, India</div>
       <h1 class="hero-name">Shreyas<br /><span>Kulkarni</span></h1>
       <p class="hero-title">// Java · Spring Boot · AI Engineering</p>
       <p class="hero-desc">
@@ -588,9 +1064,10 @@
     <div class="about-grid">
       <div class="about-left reveal reveal-delay-2">
         <p class="about-text">
-          Software engineer based in <strong>Pune, India</strong>.
-          Working at <strong>EPAM Systems</strong> since August 2024 —
-          started in Hyderabad, relocated to Pune in June 2026.
+          Software Engineer based in <strong>Pune, India</strong>, currently working at
+          <strong>EPAM Systems</strong>. I joined EPAM as a Junior Software Engineer in
+          Hyderabad in August 2024 and moved into my current Software Engineer role in
+          Pune in August 2026.
         </p>
         <p class="about-text">
           Building backend systems in Java and Spring Boot, and actively
@@ -600,8 +1077,8 @@
         </p>
         <div class="about-stats">
           <div class="stat-card reveal reveal-delay-1">
-            <span class="stat-num">~1yr</span>
-            <span class="stat-label">@ EPAM Systems</span>
+            <span class="stat-num">2+</span>
+            <span class="stat-label">Years at EPAM</span>
           </div>
           <div class="stat-card reveal reveal-delay-2">
             <span class="stat-num">#9</span>
@@ -865,23 +1342,55 @@
 
     <div class="timeline">
       <div class="timeline-item reveal reveal-delay-2">
-        <div class="timeline-date">Aug 2024 — Present</div>
+        <div class="timeline-date">Aug 2026 — Present</div>
         <div class="timeline-role">Software Engineer</div>
-        <div class="timeline-company">EPAM Systems · Hyderabad → Pune, India</div>
+        <div class="timeline-company">EPAM Systems · Pune, India</div>
         <div class="timeline-desc">
           <ul>
-            <li>Backend services in Java and Spring Boot for enterprise client applications.</li>
-            <li>RESTful API design, database modelling, and integration layer work.</li>
-            <li>Code reviews, design discussions, and agile delivery cycles.</li>
+            <li>Working as a Software Engineer at EPAM Systems.</li>
+            <li>Building and supporting software solutions as part of the engineering team.</li>
           </ul>
         </div>
         <div class="timeline-tech">
           <span class="stack-tag">Java</span>
           <span class="stack-tag">Spring Boot</span>
-          <span class="stack-tag">PostgreSQL</span>
-          <span class="stack-tag">REST APIs</span>
-          <span class="stack-tag">Git</span>
-          <span class="stack-tag">Maven</span>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal reveal-delay-3">
+        <div class="timeline-date">Aug 2024 — Aug 2026</div>
+        <div class="timeline-role">Junior Software Engineer</div>
+        <div class="timeline-company">EPAM Systems · Hyderabad, India</div>
+        <div class="timeline-desc">
+          <ul>
+            <li>Started my professional journey at EPAM Systems as a Junior Software Engineer.</li>
+            <li>Worked with the engineering team on software development and backend technologies.</li>
+          </ul>
+        </div>
+        <div class="timeline-tech">
+          <span class="stack-tag">Java</span>
+          <span class="stack-tag">Spring Boot</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-label reveal">Education</div>
+    <h2 class="section-title reveal reveal-delay-1">Where I Studied</h2>
+
+    <div class="timeline">
+      <div class="timeline-item reveal reveal-delay-2">
+        <div class="timeline-date">2020 — 2024</div>
+        <div class="timeline-role">Vishwakarma Institute of Information Technology</div>
+        <div class="timeline-company">Pune, India</div>
+        <div class="timeline-desc">
+          <ul>
+            <li>CGPA: 9.46</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -957,34 +1466,30 @@
   </footer>
 
   <script>
-    // Cursor
-    const dot  = document.getElementById('cursorDot');
-    const ring = document.getElementById('cursorRing');
-    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
 
-    document.addEventListener('mousemove', e => {
-      mouseX = e.clientX; mouseY = e.clientY;
-      dot.style.left = mouseX + 'px';
-      dot.style.top  = mouseY + 'px';
-    });
+    // Light / dark theme toggle. The selected theme is remembered on this device.
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = themeToggle.querySelector('.theme-icon');
+    const themeLabel = themeToggle.querySelector('.theme-label');
 
-    (function animateRing() {
-      ringX += (mouseX - ringX) * 0.12;
-      ringY += (mouseY - ringY) * 0.12;
-      ring.style.left = ringX + 'px';
-      ring.style.top  = ringY + 'px';
-      requestAnimationFrame(animateRing);
-    })();
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      const dark = theme === 'dark';
+      themeIcon.textContent = dark ? '☀' : '☾';
+      themeLabel.textContent = dark ? 'Light' : 'Dark';
+      themeToggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
+    }
 
-    document.querySelectorAll('a, button').forEach(el => {
-      el.addEventListener('mouseenter', () => {
-        ring.style.width = '48px'; ring.style.height = '48px';
-        ring.style.borderColor = 'rgba(232,180,90,0.8)';
-      });
-      el.addEventListener('mouseleave', () => {
-        ring.style.width = '32px'; ring.style.height = '32px';
-        ring.style.borderColor = 'rgba(232,180,90,0.4)';
-      });
+    let initialTheme = 'light';
+    try {
+      initialTheme = localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light';
+    } catch (error) {}
+    setTheme(initialTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(nextTheme);
+      try { localStorage.setItem('portfolio-theme', nextTheme); } catch (error) {}
     });
 
     // Tabs
